@@ -1,0 +1,52 @@
+{
+  "name": "scratch-trinh-chieu-desktop",
+  "version": "1.0.0",
+  "description": "Scratch 3.0 Trinh Chieu — Ung dung Desktop Portable cho giao vien giang day Tin hoc",
+  "author": "Scratch Trinh Chieu",
+  "license": "GPL-3.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.scratchtrinhchieu.app",
+    "productName": "Scratch Trinh Chieu",
+    "asar": true,
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../build",
+        "to": "build",
+        "filter": [
+          "**/*",
+          "!**/*.map"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Scratch_TrinhChieu_Portable.exe"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+@import "../../css/units.css";
+@import "../../css/colors.css";
+
+.playlist-dock {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 96px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $space;
+    background: $ui-secondary;
+    color: $text-primary;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.playlist-dock.drag-over {
+    border: 2px dashed $looks-secondary;
+    background: $looks-light-transparent;
+}
+
+.playlist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    background: $ui-tertiary;
+    border-bottom: 1px solid $ui-black-transparent;
+    min-height: 34px;
+}
+
+.playlist-dock.collapsed {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.playlist-dock.collapsed .playlist-header {
+    border-bottom: none;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.file-input {
+    display: none;
+}
+
+.upload-button {
+    height: 24px;
+    padding: 0 9px;
+    border: none;
+    border-radius: $form-radius;
+    background: $looks-secondary;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.upload-button:hover {
+    filter: brightness(1.06);
+}
+
+.upload-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.count-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $text-primary;
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.action-button {
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: $ui-white;
+    color: $text-primary;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.action-button:hover:not(:disabled) {
+    border-color: $looks-secondary;
+    color: $looks-secondary;
+}
+
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.playlist-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 7px;
+    overflow-y: auto;
+}
+
+.empty-hint {
+    font-size: 0.74rem;
+    color: $text-primary;
+    opacity: 0.75;
+}
+
+.project-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: $ui-white;
+    max-width: 340px;
+    overflow: hidden;
+    height: 32px;
+}
+
+.project-chip.active-chip {
+    background: $looks-secondary;
+    border-color: $looks-secondary;
+    color: #ffffff;
+}
+
+.chip-select-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0 10px;
+    height: 100%;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 308px;
+}
+
+.chip-remove-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0 7px 0 3px;
+    height: 100%;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.chip-remove-btn:hover {
+    opacity: 1;
+}
+
+.error-text {
+    font-size: 0.72rem;
+    color: #ff4c4c;
+    font-weight: 700;
+    padding: 0 8px 4px;
+}
